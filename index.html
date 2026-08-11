@@ -131,7 +131,7 @@
   html{scroll-behavior:smooth;}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
-    *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+    *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;transition-delay:0ms !important;scroll-behavior:auto !important;}
   }
   body{
     margin:0;
@@ -154,6 +154,7 @@
   @media (min-width:768px){.container{padding-inline:40px;}}
 
   section{position:relative;}
+  section[id]{scroll-margin-top:88px;}
   .band-pad{padding-block:64px;}
   @media (min-width:768px){.band-pad{padding-block:96px;}}
 
@@ -188,12 +189,12 @@
     white-space:nowrap;
   }
   .btn:active{transform:translateY(1px);}
-  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}
-  .btn-primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 1px 2px rgba(11,20,32,0.06);}
+  .btn-primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);transform:translateY(-1px);box-shadow:0 6px 16px rgba(31,78,121,0.24);}
   .btn-outline{background:transparent;color:var(--text-on-ink);border-color:rgba(255,255,255,0.35);}
-  .btn-outline:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.6);}
+  .btn-outline:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.6);transform:translateY(-1px);}
   .btn-ghost{background:transparent;color:var(--accent);border-color:var(--border-strong);}
-  .btn-ghost:hover{background:var(--accent-tint);}
+  .btn-ghost:hover{background:var(--accent-tint);transform:translateY(-1px);}
   .btn-block{width:100%;}
 
   /* ============ HEADER ============ */
@@ -211,7 +212,8 @@
     height:72px;
   }
   .brand{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:600;font-size:1.2rem;letter-spacing:0.01em;}
-  .brand-mark{width:34px;height:34px;flex:none;}
+  .brand-mark{width:34px;height:34px;flex:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+  .brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06);}
   .brand .word{display:block;}
   .brand .word .it{color:var(--accent);}
   .brand small{display:block;font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.12em;color:var(--text-secondary);font-weight:500;text-transform:uppercase;margin-top:1px;}
@@ -238,16 +240,27 @@
     width:40px;height:40px;border-radius:var(--radius-sm);
     border:1px solid var(--border-strong);background:transparent;color:var(--text-primary);
     cursor:pointer;
+    transition:border-color .18s ease, background-color .18s ease;
   }
+  .nav-toggle:hover{border-color:var(--accent);background:var(--accent-tint);}
+  .nav-toggle .ln{transition:transform .28s cubic-bezier(.65,0,.35,1), opacity .2s ease;transform-origin:center;}
+  .nav-toggle[aria-expanded="true"] .ln-top{transform:translateY(4.5px) rotate(45deg);}
+  .nav-toggle[aria-expanded="true"] .ln-mid{opacity:0;transform:scaleX(0);}
+  .nav-toggle[aria-expanded="true"] .ln-bot{transform:translateY(-4.5px) rotate(-45deg);}
 
   .mobile-panel{
-    display:none;
-    border-top:1px solid var(--border);
+    display:grid;
+    grid-template-rows:0fr;
+    opacity:0;
+    border-top:1px solid transparent;
     background:var(--surface-bg);
+    transition:grid-template-rows .32s ease, opacity .26s ease, border-color .32s ease;
   }
-  .mobile-panel.open{display:block;}
+  .mobile-panel-inner{overflow:hidden;min-height:0;}
+  .mobile-panel.open{grid-template-rows:1fr;opacity:1;border-top-color:var(--border);}
   .mobile-panel ul{display:flex;flex-direction:column;padding:8px 24px 20px;}
-  .mobile-panel a{display:block;padding:12px 0;font-size:1rem;font-weight:500;border-bottom:1px solid var(--border);color:var(--text-primary);}
+  .mobile-panel a{display:block;padding:12px 0;font-size:1rem;font-weight:500;border-bottom:1px solid var(--border);color:var(--text-primary);transition:color .15s ease, padding-left .15s ease;}
+  .mobile-panel a:hover{color:var(--accent);padding-left:4px;}
   .mobile-panel .btn{margin-top:16px;}
 
   @media (min-width:960px){
@@ -293,8 +306,10 @@
   /* ============ STATS ============ */
   .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;}
   @media (min-width:768px){.stats-grid{grid-template-columns:repeat(4,1fr);}}
-  .stat-cell{background:var(--surface-bg);padding:30px 24px;}
-  .stat-cell .num{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-size:var(--fs-stat);font-weight:600;color:var(--accent);}
+  .stat-cell{background:var(--surface-bg);padding:30px 24px;transition:background-color .18s ease;}
+  .stat-cell:hover{background:var(--surface-alt);}
+  .stat-cell .num{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-size:var(--fs-stat);font-weight:600;color:var(--accent);display:inline-block;transition:transform .25s cubic-bezier(.34,1.56,.64,1);}
+  .stat-cell:hover .num{transform:translateY(-2px);}
   .stat-cell .lbl{margin-top:8px;color:var(--text-secondary);font-size:0.88rem;max-width:22ch;}
 
   .about-grid{display:grid;gap:48px;}
@@ -320,9 +335,12 @@
     background:var(--accent-tint);color:var(--accent);
     display:flex;align-items:center;justify-content:center;
     margin-bottom:20px;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1), background-color .2s ease;
   }
+  .service-card:hover .service-icon{transform:translateY(-2px) scale(1.08) rotate(-4deg);}
   .service-icon svg{width:22px;height:22px;}
-  .service-card h3{font-size:1.08rem;margin-bottom:10px;}
+  .service-card h3{font-size:1.08rem;margin-bottom:10px;transition:color .18s ease;}
+  .service-card:hover h3{color:var(--accent-strong);}
   .service-card p{color:var(--text-secondary);font-size:0.94rem;}
 
   /* ============ EXPERIENCE / TIMELINE ============ */
@@ -339,7 +357,9 @@
     color:var(--text-secondary);
     font-family:var(--font-mono);font-size:0.68rem;text-align:center;padding:8px;
     letter-spacing:0.02em;
+    transition:border-color .2s ease, color .2s ease, transform .2s ease;
   }
+  .client-slot:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
 
   .timeline{position:relative;padding-left:28px;}
   .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--border-strong);}
@@ -348,7 +368,9 @@
   .timeline-item::before{
     content:"";position:absolute;left:-28px;top:4px;width:11px;height:11px;border-radius:50%;
     background:var(--surface-bg);border:2px solid var(--accent);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), background-color .25s ease;
   }
+  .timeline-item:hover::before{transform:scale(1.3);background:var(--accent);}
   .timeline-item .yr{font-family:var(--font-mono);font-size:0.8rem;color:var(--accent);font-weight:600;letter-spacing:0.03em;}
   .timeline-item h4{font-size:1.02rem;margin-top:6px;margin-bottom:6px;font-family:var(--font-body);font-weight:600;}
   .timeline-item p{color:var(--text-secondary);font-size:0.92rem;max-width:56ch;}
@@ -358,7 +380,8 @@
     display:grid;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;
   }
   @media (min-width:768px){.featured-projects{grid-template-columns:repeat(3,1fr);}}
-  .featured-projects .fp-card{background:var(--surface-bg);padding:26px 24px;}
+  .featured-projects .fp-card{background:var(--surface-bg);padding:26px 24px;transition:background-color .18s ease;}
+  .featured-projects .fp-card:hover{background:var(--surface-alt);}
   .featured-projects .fp-tag{font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);letter-spacing:0.04em;margin-bottom:10px;}
   .featured-projects h4{font-size:1rem;margin-bottom:8px;font-family:var(--font-body);font-weight:600;}
   .featured-projects p{color:var(--text-secondary);font-size:0.88rem;}
@@ -372,7 +395,9 @@
     border-radius:var(--radius-md);
     padding:36px 32px;
     box-shadow:var(--shadow-card);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   }
+  .team-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-raised);border-color:var(--border-strong);}
   .team-photo{
     width:96px;height:96px;border-radius:50%;
     background:var(--surface-alt);
@@ -380,7 +405,9 @@
     display:flex;align-items:center;justify-content:center;
     color:var(--text-secondary);
     margin-bottom:22px;
+    transition:border-color .25s ease, color .25s ease;
   }
+  .team-card:hover .team-photo{border-color:var(--accent);color:var(--accent);}
   .team-photo svg{width:38px;height:38px;}
   .team-card h3{font-size:1.2rem;margin-bottom:4px;}
   .team-role{color:var(--accent);font-size:0.9rem;font-weight:600;margin-bottom:18px;}
@@ -401,8 +428,10 @@
   .quality-grid{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;}
   @media (min-width:640px){.quality-grid{grid-template-columns:repeat(2,1fr);}}
   @media (min-width:1024px){.quality-grid{grid-template-columns:repeat(3,1fr);}}
-  .quality-card{background:var(--surface-panel);padding:30px 26px;color:var(--text-on-ink);}
-  .quality-icon{width:38px;height:38px;color:#8FCBB8;margin-bottom:16px;}
+  .quality-card{background:var(--surface-panel);padding:30px 26px;color:var(--text-on-ink);transition:background-color .2s ease;}
+  .quality-card:hover{background:rgba(255,255,255,0.035);}
+  .quality-icon{width:38px;height:38px;color:#8FCBB8;margin-bottom:16px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+  .quality-card:hover .quality-icon{transform:translateY(-2px) scale(1.08);}
   .quality-icon svg{width:100%;height:100%;}
   .quality-card h3{font-size:1rem;color:#fff;margin-bottom:8px;font-family:var(--font-body);font-weight:600;}
   .quality-card p{font-size:0.88rem;color:var(--text-on-ink-dim);}
@@ -513,6 +542,14 @@
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
   .reveal.in{opacity:1;transform:none;}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;}}
+
+  .stagger > .reveal:nth-child(1){transition-delay:0ms;}
+  .stagger > .reveal:nth-child(2){transition-delay:70ms;}
+  .stagger > .reveal:nth-child(3){transition-delay:140ms;}
+  .stagger > .reveal:nth-child(4){transition-delay:210ms;}
+  .stagger > .reveal:nth-child(5){transition-delay:280ms;}
+  .stagger > .reveal:nth-child(6){transition-delay:350ms;}
+  .stagger > .reveal:nth-child(7){transition-delay:420ms;}
 </style>
 
 <a href="#contenido" style="position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:10px 16px;z-index:100;">Saltar al contenido</a>
@@ -544,24 +581,28 @@
       <a href="#contacto" class="btn btn-primary">Hablemos de su proyecto</a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobilePanel" aria-label="Abrir menú">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M2.5 5.5H17.5M2.5 10H17.5M2.5 14.5H17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="ln ln-top" d="M2.5 5.5H17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="ln ln-mid" d="M2.5 10H17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="ln ln-bot" d="M2.5 14.5H17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
       </button>
     </div>
   </div>
 
   <div class="mobile-panel" id="mobilePanel">
-    <ul>
-      <li><a href="#inicio">Inicio</a></li>
-      <li><a href="#nosotros">Nosotros</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#experiencia">Experiencia</a></li>
-      <li><a href="#equipo">Equipo</a></li>
-      <li><a href="#calidad">Calidad</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-    <div class="container" style="padding-top:0;">
-      <a href="#contacto" class="btn btn-primary btn-block">Hablemos de su proyecto</a>
+    <div class="mobile-panel-inner">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#calidad">Calidad</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="container" style="padding-top:0;">
+        <a href="#contacto" class="btn btn-primary btn-block">Hablemos de su proyecto</a>
+      </div>
     </div>
   </div>
 </header>
@@ -606,13 +647,11 @@
             Quetzaltenango, Guatemala
           </p>
         </div>
-        <div class="reveal">
-          <div class="stats-grid">
-            <div class="stat-cell"><div class="num">+[X]</div><div class="lbl">Años de experiencia</div></div>
-            <div class="stat-cell"><div class="num">+[X]</div><div class="lbl">Proyectos desarrollados</div></div>
-            <div class="stat-cell"><div class="num">+[X]</div><div class="lbl">Clientes e instituciones atendidas</div></div>
-            <div class="stat-cell"><div class="num">[X]%</div><div class="lbl">Compromiso con la calidad</div></div>
-          </div>
+        <div class="stats-grid stagger">
+          <div class="stat-cell reveal"><div class="num">+[X]</div><div class="lbl">Años de experiencia</div></div>
+          <div class="stat-cell reveal"><div class="num">+[X]</div><div class="lbl">Proyectos desarrollados</div></div>
+          <div class="stat-cell reveal"><div class="num">+[X]</div><div class="lbl">Clientes e instituciones atendidas</div></div>
+          <div class="stat-cell reveal"><div class="num">[X]%</div><div class="lbl">Compromiso con la calidad</div></div>
         </div>
       </div>
     </div>
@@ -627,8 +666,8 @@
         <p>Un catálogo de servicios diseñado para acompañar a empresas e instituciones desde el diagnóstico inicial hasta la operación estable de sus sistemas.</p>
       </div>
 
-      <div class="services-grid reveal">
-        <article class="service-card">
+      <div class="services-grid stagger">
+        <article class="service-card reveal">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6L3 12L9 18M15 6L21 12L15 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
@@ -636,7 +675,7 @@
           <p>Sistemas diseñados específicamente para las necesidades y procesos de su organización.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="12" rx="1.2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9H21M8 20H16M12 16V20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </div>
@@ -644,7 +683,7 @@
           <p>Portales, sistemas de gestión y plataformas accesibles desde cualquier dispositivo.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="2.5" width="10" height="19" rx="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M11 18.2H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </div>
@@ -652,7 +691,7 @@
           <p>Aplicaciones funcionales y seguras para acercar sus servicios a usuarios y equipos de trabajo.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3V5.2M12 18.8V21M3 12H5.2M18.8 12H21M6 6L7.6 7.6M16.4 16.4L18 18M18 6L16.4 7.6M7.6 16.4L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.6"/></svg>
           </div>
@@ -660,7 +699,7 @@
           <p>Optimización de tareas para reducir tiempos, errores y costos operativos.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="16" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5L14.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </div>
@@ -668,7 +707,7 @@
           <p>Conectamos herramientas y plataformas para mejorar el flujo de información.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
@@ -688,55 +727,53 @@
         <p>ZionIT ha participado en el desarrollo de proyectos tecnológicos para organizaciones que buscan modernizar sus procesos y fortalecer sus servicios digitales. Cada proyecto se aborda con una metodología organizada, comunicación constante y enfoque en resultados.</p>
       </div>
 
-      <div class="clients-strip reveal">
-        <p class="clients-note">Logotipos de clientes, empresas e instituciones — espacio reservado, se incorporarán una vez confirmados.</p>
-        <div class="clients-row">
-          <div class="client-slot">[Logo cliente]</div>
-          <div class="client-slot">[Logo cliente]</div>
-          <div class="client-slot">[Logo cliente]</div>
-          <div class="client-slot">[Logo cliente]</div>
-          <div class="client-slot">[Logo cliente]</div>
-          <div class="client-slot">[Logo cliente]</div>
+      <div class="clients-strip">
+        <p class="clients-note reveal">Logotipos de clientes, empresas e instituciones — espacio reservado, se incorporarán una vez confirmados.</p>
+        <div class="clients-row stagger">
+          <div class="client-slot reveal">[Logo cliente]</div>
+          <div class="client-slot reveal">[Logo cliente]</div>
+          <div class="client-slot reveal">[Logo cliente]</div>
+          <div class="client-slot reveal">[Logo cliente]</div>
+          <div class="client-slot reveal">[Logo cliente]</div>
+          <div class="client-slot reveal">[Logo cliente]</div>
         </div>
       </div>
 
-      <div class="reveal">
-        <ol class="timeline">
-          <li class="timeline-item">
-            <div class="yr">[Año]</div>
-            <h4>Constitución de ZionIT</h4>
-            <p>Inicio formal de operaciones en Quetzaltenango, definiendo la propuesta de valor y los primeros servicios ofrecidos.</p>
-          </li>
-          <li class="timeline-item">
-            <div class="yr">[Año]</div>
-            <h4>Primeros proyectos de desarrollo</h4>
-            <p>Ejecución de los primeros proyectos de software, consolidando procesos internos de trabajo y calidad.</p>
-          </li>
-          <li class="timeline-item">
-            <div class="yr">[Año]</div>
-            <h4>Ampliación de servicios</h4>
-            <p>Incorporación de nuevas líneas de servicio, incluyendo integración de sistemas y automatización de procesos.</p>
-          </li>
-          <li class="timeline-item">
-            <div class="yr">[Año]</div>
-            <h4>Consolidación y crecimiento continuo</h4>
-            <p>Fortalecimiento del equipo técnico y de los procesos de calidad para atender proyectos de mayor complejidad.</p>
-          </li>
-        </ol>
-      </div>
+      <ol class="timeline stagger">
+        <li class="timeline-item reveal">
+          <div class="yr">[Año]</div>
+          <h4>Constitución de ZionIT</h4>
+          <p>Inicio formal de operaciones en Quetzaltenango, definiendo la propuesta de valor y los primeros servicios ofrecidos.</p>
+        </li>
+        <li class="timeline-item reveal">
+          <div class="yr">[Año]</div>
+          <h4>Primeros proyectos de desarrollo</h4>
+          <p>Ejecución de los primeros proyectos de software, consolidando procesos internos de trabajo y calidad.</p>
+        </li>
+        <li class="timeline-item reveal">
+          <div class="yr">[Año]</div>
+          <h4>Ampliación de servicios</h4>
+          <p>Incorporación de nuevas líneas de servicio, incluyendo integración de sistemas y automatización de procesos.</p>
+        </li>
+        <li class="timeline-item reveal">
+          <div class="yr">[Año]</div>
+          <h4>Consolidación y crecimiento continuo</h4>
+          <p>Fortalecimiento del equipo técnico y de los procesos de calidad para atender proyectos de mayor complejidad.</p>
+        </li>
+      </ol>
 
-      <div class="featured-projects reveal">
-        <div class="fp-card">
+      <div class="featured-projects stagger">
+        <div class="fp-card reveal">
           <div class="fp-tag">Proyecto destacado</div>
           <h4>[Nombre del proyecto]</h4>
           <p>[Breve descripción del proyecto, alcance y resultados obtenidos.]</p>
         </div>
-        <div class="fp-card">
+        <div class="fp-card reveal">
           <div class="fp-tag">Proyecto destacado</div>
           <h4>[Nombre del proyecto]</h4>
           <p>[Breve descripción del proyecto, alcance y resultados obtenidos.]</p>
         </div>
-        <div class="fp-card">
+        <div class="fp-card reveal">
           <div class="fp-tag">Proyecto destacado</div>
           <h4>[Nombre del proyecto]</h4>
           <p>[Breve descripción del proyecto, alcance y resultados obtenidos.]</p>
@@ -754,8 +791,8 @@
         <p>La dirección de ZionIT está a cargo de profesionales con formación técnica y experiencia comprobable en el desarrollo de soluciones de software.</p>
       </div>
 
-      <div class="team-grid reveal">
-        <article class="team-card">
+      <div class="team-grid stagger">
+        <article class="team-card reveal">
           <div class="team-photo">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20C5.5 16 8.4 14 12 14C15.6 14 18.5 16 19.5 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </div>
@@ -774,7 +811,7 @@
           <p class="team-cert"><strong>Formación y certificaciones:</strong> [Completar]</p>
         </article>
 
-        <article class="team-card">
+        <article class="team-card reveal">
           <div class="team-photo">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20C5.5 16 8.4 14 12 14C15.6 14 18.5 16 19.5 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </div>
@@ -805,38 +842,38 @@
         <p style="color:var(--text-on-ink-dim);">Los campos marcados como [Pendiente de completar] serán actualizados con la documentación oficial de ZionIT.</p>
       </div>
 
-      <div class="quality-grid reveal">
-        <div class="quality-card">
+      <div class="quality-grid stagger">
+        <div class="quality-card reveal">
           <div class="quality-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="3.5" width="14" height="17" rx="1.4" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 8H15.5M8.5 12H15.5M8.5 16H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
           <h3>Procesos de desarrollo organizados</h3>
           <p>Cada proyecto sigue procesos estructurados, documentados y trazables de principio a fin.</p>
         </div>
 
-        <div class="quality-card">
+        <div class="quality-card reveal">
           <div class="quality-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L19 6V11C19 15.4 16 19.1 12 20.5C8 19.1 5 15.4 5 11V6L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 11.5L11 13.5L15 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3>Buenas prácticas de calidad de software</h3>
           <p>Aplicamos controles y validaciones técnicas en cada etapa del desarrollo.</p>
         </div>
 
-        <div class="quality-card">
+        <div class="quality-card reveal">
           <div class="quality-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L19 6V11C19 15.4 16 19.1 12 20.5C8 19.1 5 15.4 5 11V6L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8.5V12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="15.3" r="0.9" fill="currentColor"/></svg></div>
           <h3>Protección y manejo responsable de la información</h3>
           <p>Resguardamos la información de nuestros clientes aplicando buenas prácticas de seguridad.</p>
         </div>
 
-        <div class="quality-card">
+        <div class="quality-card reveal">
           <div class="quality-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3>Cumplimiento de requerimientos y plazos</h3>
           <p>Planificamos y damos seguimiento constante para cumplir con los tiempos acordados.</p>
         </div>
 
-        <div class="quality-card">
+        <div class="quality-card reveal">
           <div class="quality-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 18V13C4 8.6 7.6 5 12 5C16.4 5 20 8.6 20 13V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="14" width="4" height="6" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.2" stroke="currentColor" stroke-width="1.5"/></svg></div>
           <h3>Comunicación y seguimiento continuo</h3>
           <p>Mantenemos canales claros de comunicación durante todo el desarrollo del proyecto.</p>
         </div>
 
-        <div class="quality-card">
+        <div class="quality-card reveal">
           <div class="quality-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 21H20M6 21V10L12 6L18 10V21M10 21V15H14V21" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
           <h3>Atención profesional para empresas e instituciones</h3>
           <p>Brindamos un acompañamiento formal, adaptado a procesos institucionales y empresariales.</p>
@@ -873,23 +910,23 @@
         <p>Cada proyecto avanza a través de cuatro etapas definidas, que garantizan orden, trazabilidad y comunicación constante con el cliente.</p>
       </div>
 
-      <div class="process-grid reveal">
-        <div class="process-step">
+      <div class="process-grid stagger">
+        <div class="process-step reveal">
           <div class="process-num">01</div>
           <h3>Análisis de necesidades</h3>
           <p>Escuchamos y comprendemos los objetivos de su organización.</p>
         </div>
-        <div class="process-step">
+        <div class="process-step reveal">
           <div class="process-num">02</div>
           <h3>Planificación y diseño</h3>
           <p>Definimos una solución clara, viable y alineada a sus necesidades.</p>
         </div>
-        <div class="process-step">
+        <div class="process-step reveal">
           <div class="process-num">03</div>
           <h3>Desarrollo y pruebas</h3>
           <p>Construimos la solución aplicando controles de calidad y validaciones.</p>
         </div>
-        <div class="process-step">
+        <div class="process-step reveal">
           <div class="process-num">04</div>
           <h3>Implementación y soporte</h3>
           <p>Ponemos en marcha el sistema y brindamos acompañamiento continuo.</p>
